@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сессия ACD — тренажёр</title>
+<meta name="claude:search" content="Тренажёр тестов по автоматизации: электрозащита, датчики, приводы, клапаны, энкодеры, трансформаторы и электродвигатели. Вопросы на английском с пятью вариантами, объяснения на русском, режим экзамена, карточки и повтор ошибок.">
+<style>
+:root{--bg:#0d1020;--card:rgba(255,255,255,.055);--solid:#181c33;--line:rgba(255,255,255,.11);--text:#eef0ff;--dim:#9aa1c7;--a:#7c6cff;--b:#22d3ee;--ok:#34d399;--no:#fb7185;--warn:#fbbf24;--shadow:0 10px 30px rgba(0,0,0,.35)}
+:root[data-theme=light]{--bg:#f3f4fb;--card:#fff;--solid:#fff;--line:#e2e4f2;--text:#1b1e33;--dim:#666d91;--a:#5b4bea;--b:#0891b2;--ok:#059669;--no:#e11d48;--warn:#b45309;--shadow:0 10px 30px rgba(50,50,100,.10)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;transition:background .35s,color .35s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 420px at 12% 0%,rgba(124,108,255,.22),transparent 70%),radial-gradient(560px 420px at 95% 15%,rgba(34,211,238,.16),transparent 70%)}
+main{max-width:780px;margin:0 auto;padding:22px 18px 60px}
+h1{margin:0;font-size:32px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:18px;margin:26px 0 8px}
+.dim{color:var(--dim)}
+button,select,input[type=search]{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+button,select{cursor:pointer}
+button{transition:transform .18s,box-shadow .25s,border-color .25s,background .25s,opacity .25s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--a)}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+select option{background:var(--solid);color:var(--text)}
+.main{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff;font-weight:650}
+.on{border-color:var(--warn);color:var(--warn)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font-size:26px}
+.lec{display:flex;gap:12px;align-items:center;cursor:pointer;transition:border-color .25s,transform .18s}
+.lec:hover{transform:translateY(-2px)}
+.lec:has(input:checked){border-color:var(--a)}
+.lec div{flex:1;min-width:0;font-size:14px}
+input[type=checkbox]{accent-color:var(--a);width:17px;height:17px}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;font-size:21px;font-weight:650;margin:18px 0;box-shadow:var(--shadow)}
+.q small{display:block;font-size:13px;color:var(--dim);font-weight:400;margin-bottom:8px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:10px 0}
+.opt b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:var(--line);font-size:14px}
+.opt:disabled{opacity:1}
+.opt.sel{border-color:var(--a);background:rgba(124,108,255,.18)}
+.opt.ok{border-color:var(--ok);background:rgba(52,211,153,.17)}
+.opt.no{border-color:var(--no);background:rgba(251,113,133,.17)}
+.opt.gone{opacity:.25;text-decoration:line-through}
+.opt.ok b{background:var(--ok);color:#06251a}.opt.no b{background:var(--no);color:#2b0710}
+.why{border-left:4px solid var(--b)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.dots button{width:38px;height:34px;padding:0;font-size:13px;border-radius:10px}
+.dots .done{background:rgba(124,108,255,.3)}.dots .ok{background:rgba(52,211,153,.3)}.dots .no{background:rgba(251,113,133,.3)}
+.dots .cur{border:2px solid var(--b)}.dots .flag{box-shadow:inset 0 -3px var(--warn)}
+.ring{width:190px;height:190px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:conic-gradient(var(--a) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:156px;height:156px;border-radius:50%;background:var(--solid);display:grid;place-content:center;text-align:center;font-size:40px;font-weight:750}
+.ring small{font-size:14px;font-weight:400;color:var(--dim)}
+.item{margin:10px 0}
+.timer{font-variant-numeric:tabular-nums;font-weight:650}
+.timer.low{color:var(--no);animation:pulse 1s infinite}
+.enter>*{animation:up .45s cubic-bezier(.2,.8,.2,1) backwards}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(n+6){animation-delay:.2s}
+.pop{animation:pop .45s ease}.shake{animation:shake .45s ease}.fade{animation:up .4s ease backwards}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{45%{transform:scale(1.035)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const RAW = "#1|Automation levels, industrial revolutions, electromagnetism\nWhich systems belong to the planning level of production automation?|MES|ERP|SCADA|PLC|Sensors and actuators|MES \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u0437\u0430 \u043f\u043b\u0430\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0441\u0442\u0432\u0430 \u0438 \u0434\u0438\u0441\u043f\u0435\u0442\u0447\u0435\u0440\u0438\u0437\u0430\u0446\u0438\u044e.\nWhat is the main task of the supervisory layer?|Visualization, monitoring and real-time process control|Strategic resource management|Direct measurement of physical values|Local switching of motor power|Production cost accounting|\u042d\u0442\u043e \u0443\u0440\u043e\u0432\u0435\u043d\u044c SCADA.\nWhich level contains actuators, sensors, drives and machines?|Physical level|Management level|Planning level|Supervisory level|Controller level|\u0424\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0439 (\u043d\u0438\u0436\u043d\u0438\u0439) \u0443\u0440\u043e\u0432\u0435\u043d\u044c.\nThe first PLC (Modicon 084) was created at the request of which company?|General Motors|Ford|Siemens|Westinghouse|General Electric|GM \u043d\u0443\u0436\u043d\u0430 \u0431\u044b\u043b\u0430 \u0437\u0430\u043c\u0435\u043d\u0430 \u0433\u0440\u043e\u043c\u043e\u0437\u0434\u043a\u0438\u043c \u0440\u0435\u043b\u0435\u0439\u043d\u044b\u043c \u0441\u0445\u0435\u043c\u0430\u043c.\nWhat did the first PLC mainly replace?|Cumbersome relay circuits on assembly lines|Steam engines|Industrial robots|SCADA servers|Electric motors|Industry 3.0, \u043a\u043e\u043d\u0435\u0446 1960-\u0445.\nWhich feature best describes Industry 4.0?|Connected devices exchanging data in real time with cloud and analytics|Introduction of the steam engine|First conveyor lines|Replacement of relays by the first PLC|Craft production by hand|IoT, \u043e\u0431\u043b\u0430\u043a\u0430, \u043f\u0440\u0435\u0434\u0438\u043a\u0442\u0438\u0432\u043d\u043e\u0435 \u043e\u0431\u0441\u043b\u0443\u0436\u0438\u0432\u0430\u043d\u0438\u0435.\nWhich principle is central to Industry 5.0?|Human-centricity: technology enhances people instead of replacing them|Full removal of people from production|Maximum output regardless of energy use|Use of relay logic only|Isolation of machines from networks|\u0422\u0430\u043a\u0436\u0435 \u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e\u0435 \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u0435 \u0438 \u0433\u0438\u0431\u043a\u043e\u0441\u0442\u044c.\nHow can the magnetic field of a solenoid be significantly strengthened?|By adding an iron core|By removing turns|By reducing the current|By using a plastic core|By straightening the coil into one wire|\u0416\u0435\u043b\u0435\u0437\u043d\u044b\u0439 \u0441\u0435\u0440\u0434\u0435\u0447\u043d\u0438\u043a \u0440\u0435\u0437\u043a\u043e \u0443\u0441\u0438\u043b\u0438\u0432\u0430\u0435\u0442 \u043f\u043e\u043b\u0435.\nThe magnetic field B inside a long solenoid is proportional to what?|Current in the coil|Square of the resistance|Color of the insulation|Outer temperature only|Inverse of the current|B \u043f\u0440\u043e\u043f\u043e\u0440\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e \u0442\u043e\u043a\u0443 \u0438 \u043f\u043b\u043e\u0442\u043d\u043e\u0441\u0442\u0438 \u0432\u0438\u0442\u043a\u043e\u0432.\nWhich phenomenon is the basis of transformer operation?|Electromagnetic induction|Piezoelectric effect|Thermoelectric effect|Hall effect|Electrolysis|\u041f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0439 \u0442\u043e\u043a \u043f\u0435\u0440\u0432\u0438\u0447\u043d\u043e\u0439 \u043e\u0431\u043c\u043e\u0442\u043a\u0438 \u043d\u0430\u0432\u043e\u0434\u0438\u0442 \u042d\u0414\u0421 \u0432\u043e \u0432\u0442\u043e\u0440\u0438\u0447\u043d\u043e\u0439.\n#2|Electrical safety and protective devices\nAccording to the lecture, what 50 Hz AC current is considered lethal?|50 mA or more|1 mA or more|5 mA or more|300 mA or more only|5 A or more only|\u0414\u043b\u044f \u043f\u043e\u0441\u0442\u043e\u044f\u043d\u043d\u043e\u0433\u043e \u0442\u043e\u043a\u0430 \u043f\u043e\u0440\u043e\u0433 \u0432 \u043b\u0435\u043a\u0446\u0438\u0438 300 \u043c\u0410.\nWhich voltage is generally considered dangerous?|Any voltage above 30 V|Only above 1000 V|Only above 380 V|Any voltage above 1.5 V|Only above 220 V|\u0422\u0430\u043a \u0443\u043a\u0430\u0437\u0430\u043d\u043e \u0432 \u043b\u0435\u043a\u0446\u0438\u0438.\nWhat does an isolating switch NOT provide?|Protection against short circuits and overloads|Manual interruption of the circuit|Complete disconnection of the load|Safety during maintenance|Possibility of locking in the off position|\u042d\u0442\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u044a\u0435\u0434\u0438\u043d\u0438\u0442\u0435\u043b\u044c.\nIn an MCB, which release reacts to long-term overload?|Thermal release|Electromagnetic release|Arc chute|Test button|Varistor|\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043c\u0430\u0433\u043d\u0438\u0442\u043d\u044b\u0439 \u0440\u0430\u0441\u0446\u0435\u043f\u0438\u0442\u0435\u043b\u044c \u0440\u0435\u0430\u0433\u0438\u0440\u0443\u0435\u0442 \u043d\u0430 \u041a\u0417 \u043c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u043e.\nWhat is the tripping range of an MCB with class C characteristic?|5\u201310 In|2\u20133 In|3\u20135 In|10\u201320 In|20\u201330 In|B: 3\u20135, C: 5\u201310, D: 10\u201320 In.\nWhich MCB class suits loads with high inrush current, such as welding machines?|D|B|Z|A|C is the only option for them|D \u0434\u043e\u043f\u0443\u0441\u043a\u0430\u0435\u0442 10\u201320 In.\nHow does an RCCB detect leakage?|By comparing currents in the phase and neutral conductors|By measuring cable temperature|By analysing high-frequency arc noise|By measuring line frequency|By melting a fuse link|\u0420\u0430\u0437\u043d\u0438\u0446\u0430 \u0442\u043e\u043a\u043e\u0432 \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0443\u0442\u0435\u0447\u043a\u0443.\nWhich device combines earth leakage, short circuit and overload protection?|RCBO|RCCB|SPD|AFDD|Isolating switch|RCBO = RCCB + MCB.\nHow is an SPD connected to the protected circuit?|In parallel|In series with the phase|Instead of the neutral|Through a current transformer only|In series with the load|\u041f\u0440\u0438 \u043f\u0435\u0440\u0435\u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0438 \u043e\u0442\u0432\u043e\u0434\u0438\u0442 \u044d\u043d\u0435\u0440\u0433\u0438\u044e \u0432 \u0437\u0435\u043c\u043b\u044e.\nWhat is the calculated current density used for copper cable in the lecture?|About 6 A/mm\u00b2|About 1 A/mm\u00b2|About 4 A/mm\u00b2|About 15 A/mm\u00b2|About 30 A/mm\u00b2|\u041c\u0435\u0434\u044c 6, \u0430\u043b\u044e\u043c\u0438\u043d\u0438\u0439 4 \u0410/\u043c\u043c\u00b2.\n#3|Sensors and signals\nWhat is the main role of a transmitter?|To condition and standardize the raw sensor signal|To generate compressed air|To protect cables from short circuit|To rotate a motor shaft|To store production orders|\u041d\u0430\u043f\u0440\u0438\u043c\u0435\u0440, \u043f\u0440\u0438\u0432\u043e\u0434\u0438\u0442 \u0441\u0438\u0433\u043d\u0430\u043b \u043a 4\u201320 \u043c\u0410.\nWhich current loop is the most common industrial analog standard?|4\u201320 mA|0\u20131 A|10\u201350 A|1\u20135 \u00b5A|100\u2013200 mA|\u041f\u043e\u043c\u0435\u0445\u043e\u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432 \u043d\u0430 \u0431\u043e\u043b\u044c\u0448\u0438\u0445 \u0440\u0430\u0441\u0441\u0442\u043e\u044f\u043d\u0438\u044f\u0445.\nWhat is the main limitation of a discrete signal?|It carries no quantitative information|It cannot be read by a PLC|It needs a fieldbus protocol|It is always analog|It works only above 400 V|\u0422\u043e\u043b\u044c\u043a\u043e \u0434\u0432\u0430 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f: 0 \u0438\u043b\u0438 1.\nWhich of the following is a digital communication protocol?|HART|0\u201310 V|4\u201320 mA only|0\u20135 V|24 V dry contact|\u0422\u0430\u043a\u0436\u0435 Modbus, Profibus, EtherCAT, CANopen.\nWhen an NPN sensor output switches, what is the output connected to?|Ground (0 V)|+24 V|The neutral of a 230 V network|A compressed air line|Nothing, it generates its own voltage|NPN = sinking.\nIn a PNP sensor, where is the load connected?|Between the output and ground (L-)|Between the output and +UB|Between +UB and L-|In series with the supply positive only|Between two outputs|PNP = sourcing.\nIn a two-wire loop-powered sensor, what do the two wires carry?|Both power and the measurement signal|Only power|Only digital data|Only a ground connection|Compressed air and power|\u0422\u043e\u043a \u0432 \u043f\u0435\u0442\u043b\u0435 \u0438 \u0435\u0441\u0442\u044c \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u043d\u043e\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435.\nWhich is an example of an active sensor?|Thermocouple|RTD|Strain gauge|Potentiometer|Thermistor|\u0422\u0435\u0440\u043c\u043e\u043f\u0430\u0440\u0430 \u0441\u0430\u043c\u0430 \u0432\u044b\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0435.\nAn NTC thermistor behaves how as temperature rises?|Its resistance decreases|Its resistance increases linearly|It generates alternating current|Its capacitance becomes zero|Its resistance stays constant|NTC: \u043e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u043d\u044b\u0439 \u043a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442.\nWhich flowmeter measures the phase difference between vibrating tubes?|Coriolis mass flowmeter|Cup anemometer|Float switch|Vane anemometer|Bimetallic thermometer|\u0418\u0437\u043c\u0435\u0440\u044f\u0435\u0442 \u043c\u0430\u0441\u0441\u043e\u0432\u044b\u0439 \u0440\u0430\u0441\u0445\u043e\u0434.\n#4|Actuators and valves\nWhich actuator type delivers the highest force and torque?|Hydraulic|Pneumatic|Solenoid|Bellows|Stepper motor|\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0436\u0438\u0434\u043a\u043e\u0441\u0442\u044c \u043f\u043e\u0434 \u0434\u0430\u0432\u043b\u0435\u043d\u0438\u0435\u043c, \u043e\u0431\u044b\u0447\u043d\u043e \u043c\u0430\u0441\u043b\u043e.\nWhy are pneumatic actuators preferred in hazardous environments?|They do not create sparks|They use high voltage|They need no air supply|They give the highest torque|They work without moving parts|\u0420\u0430\u0431\u043e\u0442\u0430\u044e\u0442 \u043d\u0430 \u0441\u0436\u0430\u0442\u043e\u043c \u0432\u043e\u0437\u0434\u0443\u0445\u0435.\nWhat moves inside a solenoid when the coil is energized?|A plunger|A commutator|A code wheel|A bimetal strip|A rotor cage|\u0411\u044b\u0441\u0442\u0440\u043e\u0435 \u043b\u0438\u043d\u0435\u0439\u043d\u043e\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u0441 \u043c\u0430\u043b\u044b\u043c \u0445\u043e\u0434\u043e\u043c.\nWhich valve uses a rotating disc to control flow?|Butterfly valve|Gate valve|Globe valve|Pinch valve|Needle valve|\u0414\u0438\u0441\u043a\u043e\u0432\u044b\u0439 \u0437\u0430\u0442\u0432\u043e\u0440.\nWhich valve is NOT suitable for throttling?|Gate valve|Globe valve|Needle valve|Diaphragm valve|Control valve with a movable plug|\u0422\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e \u043e\u0442\u043a\u0440\u044b\u0442 \u0438\u043b\u0438 \u0437\u0430\u043a\u0440\u044b\u0442.\nWhat is the main purpose of a check valve?|To prevent backflow|To reduce upstream temperature|To mix two media precisely|To measure flow rate|To provide fine manual dosing|\u0420\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438.\nWhich valve controls flow by squeezing elastic tubing?|Pinch valve|Plug valve|Ball valve|Coaxial valve|Gate valve|\u041d\u0435 \u043f\u043e\u0434\u0445\u043e\u0434\u0438\u0442 \u0434\u043b\u044f \u0433\u0430\u0437\u043e\u0432 \u0438 \u0432\u044b\u0441\u043e\u043a\u0438\u0445 \u0434\u0430\u0432\u043b\u0435\u043d\u0438\u0439.\nWhich valve has a long tapered plunger for fine flow adjustment?|Needle valve|Butterfly valve|Gate valve|Check valve|Ball valve|\u0414\u043b\u044f \u043c\u0430\u043b\u044b\u0445 \u0434\u0438\u0430\u043c\u0435\u0442\u0440\u043e\u0432 \u0438 \u0447\u0438\u0441\u0442\u044b\u0445 \u0441\u0440\u0435\u0434.\nWhich valve protects a vessel from overpressure?|Pressure relief valve|Check valve|Angle seat valve|Pinch valve|Coaxial valve|\u0421\u0431\u0440\u0430\u0441\u044b\u0432\u0430\u0435\u0442 \u0438\u0437\u0431\u044b\u0442\u043e\u0447\u043d\u043e\u0435 \u0434\u0430\u0432\u043b\u0435\u043d\u0438\u0435.\nWhich valve uses an internal hollow tube that shifts sideways along the flow path?|Coaxial valve|Globe valve|Butterfly valve|Plug valve|Diaphragm valve|\u041a\u043e\u0430\u043a\u0441\u0438\u0430\u043b\u044c\u043d\u044b\u0439 \u043a\u043b\u0430\u043f\u0430\u043d.\n#5|Encoders and servomotors\nWhat does a rotary encoder detect?|Rotation angle|Fluid pressure|Winding temperature|Leakage current|Air humidity|\u041b\u0438\u043d\u0435\u0439\u043d\u044b\u0439 \u044d\u043d\u043a\u043e\u0434\u0435\u0440 \u0438\u0437\u043c\u0435\u0440\u044f\u0435\u0442 \u043f\u0435\u0440\u0435\u043c\u0435\u0449\u0435\u043d\u0438\u0435 \u043f\u043e \u043f\u0440\u044f\u043c\u043e\u0439.\nWhat does a servo motor system consist of?|Motor, encoder and servo amplifier|Motor, fuse and float switch|Transformer, relay and lamp|Compressor, valve and tank|Motor and pressure switch only|\u0417\u0430\u043c\u043a\u043d\u0443\u0442\u044b\u0439 \u043a\u043e\u043d\u0442\u0443\u0440 \u0441 \u043e\u0431\u0440\u0430\u0442\u043d\u043e\u0439 \u0441\u0432\u044f\u0437\u044c\u044e.\nWhy can a stepper motor work without feedback?|Angle and speed are set by the number and interval of pulses|It always has a built-in resolver|It runs only at one speed|It draws no current when holding|It uses permanent brushes|\u0423\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0441 \u0440\u0430\u0437\u043e\u043c\u043a\u043d\u0443\u0442\u044b\u043c \u043a\u043e\u043d\u0442\u0443\u0440\u043e\u043c.\nWhat is a mechanical rotary position sensor with variable resistance called?|Potentiometer|Resolver|Code wheel|Hall element|Tachometer|\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u0435\u043d\u0438\u0435 \u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f \u0441 \u0443\u0433\u043b\u043e\u043c.\nWhich encoder principle is based on the same idea as a transformer?|Resolver (electromagnetic induction)|Optical|Potentiometric|Magnetic Hall|Capacitive|\u041a\u0430\u0442\u0443\u0448\u043a\u0430 \u0432\u043e\u0437\u0431\u0443\u0436\u0434\u0435\u043d\u0438\u044f \u0438 \u043a\u0430\u0442\u0443\u0448\u043a\u0438 \u0434\u0435\u0442\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f.\nWhy does an incremental encoder output phases A and B shifted by a quarter cycle?|To determine the direction of rotation|To double the supply voltage|To cool the sensor|To store the home position in memory|To transmit serial data|\u0412\u0430\u0436\u043d\u043e, \u043a\u0430\u043a\u0430\u044f \u0444\u0430\u0437\u0430 \u043f\u0440\u0438\u0445\u043e\u0434\u0438\u0442 \u043f\u0435\u0440\u0432\u043e\u0439.\nWhat is phase Z used for?|One pulse per revolution as a reference position|Measuring temperature|Indicating supply voltage|Setting the motor torque|Braking the shaft|Zero-\u043c\u0435\u0442\u043a\u0430.\nWhat is the main advantage of an absolute encoder?|It knows the position after power is restored|Its code wheel is cheaper|It needs no sensors|It has only one slit row|It outputs no signal at rest|\u0418\u043d\u043a\u0440\u0435\u043c\u0435\u043d\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u043f\u043e\u0441\u043b\u0435 \u0432\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u043f\u043e\u0437\u0438\u0446\u0438\u044e \u0442\u0435\u0440\u044f\u0435\u0442.\nWhat does a Lissajous circle in a magnetic encoder come from?|Combining X and Y Hall signals|Summing A and Z pulses|Measuring coil resistance|Comparing phase and neutral currents|Counting slits twice|\u0423\u0433\u043e\u043b \u0432\u044b\u0447\u0438\u0441\u043b\u044f\u0435\u0442\u0441\u044f \u0442\u0440\u0438\u0433\u043e\u043d\u043e\u043c\u0435\u0442\u0440\u0438\u0435\u0439.\nWhat mainly determines the resolution of an optical encoder?|Number of slits in the code wheel|Motor rated power|Cable color|Diameter of the permanent magnet|Supply frequency of the grid|\u041c\u043e\u0436\u043d\u043e \u043f\u043e\u0432\u044b\u0441\u0438\u0442\u044c \u0435\u0449\u0451 \u044d\u043b\u0435\u043a\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0438\u043d\u0442\u0435\u0440\u043f\u043e\u043b\u044f\u0446\u0438\u0435\u0439.\n#6|Transformers\nWhy is electric power transmitted at high voltage?|To reduce current and therefore losses|To increase frequency|To simplify insulation|To convert AC into DC|To raise the current in the lines|\u041f\u0440\u0438 \u0442\u043e\u0439 \u0436\u0435 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u0438 \u0432\u044b\u0448\u0435 \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0435 \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u043c\u0435\u043d\u044c\u0448\u0438\u0439 \u0442\u043e\u043a.\nWhich quantity stays the same on both sides of a transformer?|Frequency|Voltage|Current|Number of turns|Wire diameter|\u041c\u0435\u043d\u044f\u044e\u0442\u0441\u044f \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0435 \u0438 \u0442\u043e\u043a, \u0447\u0430\u0441\u0442\u043e\u0442\u0430 \u043d\u0435\u0442.\nWhy can a transformer not operate on steady DC?|No changing magnetic flux means no induced voltage|DC has too high a frequency|The core becomes an insulator|The secondary has no turns|DC cannot flow in copper|\u041d\u0443\u0436\u043d\u043e \u0438\u0437\u043c\u0435\u043d\u044f\u044e\u0449\u0435\u0435\u0441\u044f \u043f\u043e\u043b\u0435.\nA transformer with fewer primary turns than secondary turns is called what?|Step-up transformer|Step-down transformer|Isolation transformer|Autotransformer|Current-limiting reactor|\u041d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0435 \u043f\u043e\u0432\u044b\u0448\u0430\u0435\u0442\u0441\u044f.\nA 10:1 transformer receives 120 V on the primary. What is the secondary voltage?|12 V|1200 V|120 V|10 V|1.2 V|\u041e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0435 \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0439 \u0440\u0430\u0432\u043d\u043e \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044e \u0432\u0438\u0442\u043a\u043e\u0432.\nIn an ideal transformer, how is the current ratio related to the turns ratio?|Inversely|Directly|It equals the square of it|It is not related|It is always 1:1|\u0412\u044b\u0448\u0435 \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0435 \u2014 \u043c\u0435\u043d\u044c\u0448\u0435 \u0442\u043e\u043a.\nWhat flows in the primary when the secondary has no load?|A small magnetizing current|Full rated current|No current at all|Short-circuit current|Only direct current|\u041e\u043d \u0436\u0435 exciting current.\nIn which units is a transformer power rating given?|VA or kVA|Horsepower only|Volts per hertz|Newton-meters|Coulombs|\u041f\u043e\u043b\u043d\u0430\u044f \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c.\nWhen is a transformer said to have subtractive polarity?|H1 is adjacent to X1|H1 is diagonally opposite X1|H1 is connected to ground|There is no X1 terminal|The windings are in delta|\u0414\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u043d\u044b\u0435 \u043e\u0437\u043d\u0430\u0447\u0430\u044e\u0442 additive.\nWhich connection is the most commonly used for three-phase transformers?|Delta-to-wye|Wye-to-wye without neutral|Open delta|Delta-to-delta only|Single-phase autotransformer|\u0412\u0442\u043e\u0440\u0438\u0447\u043d\u0430\u044f \u0437\u0432\u0435\u0437\u0434\u0430 \u0434\u0430\u0451\u0442 \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c.\n#7|Relays, starters and control circuits\nWhat are the two main motor control symbol standards?|NEMA and IEC|ISO and IEEE 802|ANSI C and POSIX|HART and Modbus|GOST and ASCII|NEMA \u0440\u0430\u0441\u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0451\u043d \u0432 \u0421\u0435\u0432\u0435\u0440\u043d\u043e\u0439 \u0410\u043c\u0435\u0440\u0438\u043a\u0435, IEC \u2014 \u0432 \u043c\u0438\u0440\u0435.\nHow is an electromechanical relay best defined?|A switch operated by an electromagnet|A rectifier with four diodes|A sensor generating voltage from heat|A transformer with one winding|A valve driven by air|\u0414\u0432\u0435 \u0446\u0435\u043f\u0438: \u043a\u0430\u0442\u0443\u0448\u043a\u0430 \u0438 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u044b.\nWhat happens to the contacts when a relay coil is energized?|NO contacts close and NC contacts open|NO open and NC close|All contacts open|All contacts close|Nothing changes until the coil is off|\u042f\u043a\u043e\u0440\u044c \u043f\u0440\u0438\u0442\u044f\u0433\u0438\u0432\u0430\u0435\u0442\u0441\u044f.\nWhat does the number of poles of a relay indicate?|Number of isolated circuits it can switch|Number of coil turns|Number of closed positions per pole|Number of break points|Number of power sources|Throw \u2014 \u0447\u0438\u0441\u043b\u043e \u0437\u0430\u043c\u043a\u043d\u0443\u0442\u044b\u0445 \u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0439, break \u2014 \u0447\u0438\u0441\u043b\u043e \u0440\u0430\u0437\u0440\u044b\u0432\u043e\u0432.\nWhich component usually switches an AC load in a solid-state relay?|Triac|Zener diode|Varistor|Capacitor|Mechanical contact|\u0414\u043b\u044f DC-\u043d\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0441\u0442\u0430\u0432\u044f\u0442 \u0442\u0440\u0430\u043d\u0437\u0438\u0441\u0442\u043e\u0440.\nWhat isolates the input from the output in the typical SSR shown in the lecture?|Optical coupling (LED and phototransistor)|A common wire|A bimetal strip|A spring|A fuse|\u0421\u0432\u0435\u0442\u043e\u0434\u0438\u043e\u0434 \u043e\u0441\u0432\u0435\u0449\u0430\u0435\u0442 \u0444\u043e\u0442\u043e\u0442\u0440\u0430\u043d\u0437\u0438\u0441\u0442\u043e\u0440.\nWhat does a thermal relay use to detect overload?|A bimetallic strip|A Hall sensor|A code wheel|A float|A varistor|\u041f\u043e\u043b\u043e\u0441\u0430 \u0438\u0437\u0433\u0438\u0431\u0430\u0435\u0442\u0441\u044f \u043e\u0442 \u043d\u0430\u0433\u0440\u0435\u0432\u0430 \u0438 \u0440\u0430\u0437\u043c\u044b\u043a\u0430\u0435\u0442 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u044b.\nIn a three-wire start/stop circuit, what keeps the coil energized after START is released?|Auxiliary NO holding contact in parallel with START|The NC stop button|A limit switch|The motor capacitor|A second power supply|\u0421\u0430\u043c\u043e\u043f\u043e\u0434\u0445\u0432\u0430\u0442.\nHow is the STOP button wired in a self-hold circuit?|Normally closed, in series|Normally open, in parallel|Normally open, in series|Normally closed, in parallel with START|Across the motor terminals|\u041d\u0430\u0436\u0430\u0442\u0438\u0435 \u0440\u0430\u0437\u0440\u044b\u0432\u0430\u0435\u0442 \u0446\u0435\u043f\u044c \u043a\u0430\u0442\u0443\u0448\u043a\u0438.\nWhat does a two-wire control circuit with a pressure switch do when contacts close?|Energizes the starter automatically|Trips the overload relay|Requires an operator to press START|Reverses the motor|Opens the main breaker|\u0420\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0431\u0435\u0437 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430.\n#8|Magnetism, motor basics and control devices\nIn which direction do flux lines travel outside a magnet?|From north to south pole|From south to north pole|Only around the center|Perpendicular to both poles only|They do not exist outside|\u0412\u043d\u0443\u0442\u0440\u0438 \u043c\u0430\u0433\u043d\u0438\u0442\u0430 \u2014 \u043e\u0442 S \u043a N.\nWhat does an electric generator convert?|Mechanical energy into electrical energy|Electrical energy into mechanical energy|Heat into pressure|AC into compressed air|Chemical energy into light|\u0418\u043d\u0434\u0443\u043a\u0446\u0438\u044f \u043f\u0440\u0438 \u043f\u0435\u0440\u0435\u0441\u0435\u0447\u0435\u043d\u0438\u0438 \u0441\u0438\u043b\u043e\u0432\u044b\u0445 \u043b\u0438\u043d\u0438\u0439.\nWhat happens between like magnetic poles?|They repel|They attract|They cancel permanently|They generate DC|Nothing|\u0420\u0430\u0437\u043d\u043e\u0438\u043c\u0451\u043d\u043d\u044b\u0435 \u043f\u0440\u0438\u0442\u044f\u0433\u0438\u0432\u0430\u044e\u0442\u0441\u044f.\nThe force on a current-carrying conductor in a magnetic field is proportional to what?|The current in the conductor|Its color|The inverse of the current|The ambient humidity|The number of switches|\u041e\u0441\u043d\u043e\u0432\u0430 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u044f \u043c\u043e\u043c\u0435\u043d\u0442\u0430.\nIn the right-hand motor rule, what does the thumb show?|Direction of conductor motion|Direction of the field lines|Direction of electron current|Polarity of the supply|Value of resistance|\u0423\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u2014 \u043f\u043e\u043b\u0435, \u0441\u0440\u0435\u0434\u043d\u0438\u0439 \u2014 \u0442\u043e\u043a.\nWhich is a primary control device?|Motor contactor|Pilot light|Limit switch|Selector switch|Push button|\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0430\u0435\u0442 \u043d\u0430\u0433\u0440\u0443\u0437\u043a\u0443 \u043a \u0441\u0435\u0442\u0438.\nWhat are pilot lights used for?|Visual indication of process status|Overload protection|Measuring torque|Reversing rotation|Rectifying voltage|\u041d\u0430\u043f\u0440\u0438\u043c\u0435\u0440, \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442, \u0447\u0442\u043e \u043c\u043e\u0442\u043e\u0440 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442.\nHow is a selector switch operated?|By rotating the operator|By pushing only|By liquid level|By temperature|By a magnetic field of the motor|\u041e\u0442\u043b\u0438\u0447\u0438\u0435 \u043e\u0442 \u043a\u043d\u043e\u043f\u043a\u0438.\nIn the AUTO position of the three-position pump selector, what controls the pump?|The liquid-level switch|The manual switch|The pilot light|Nothing, the pump is off|The stop button only|\u0412 HAND \u2014 \u0440\u0443\u0447\u043d\u043e\u0439 \u0432\u044b\u043a\u043b\u044e\u0447\u0430\u0442\u0435\u043b\u044c.\nWhat does a paddle-type flow switch react to?|Flow of fluid moving the paddle against spring tension|Liquid temperature|Electrical leakage|Shaft angle|Light intensity|\u0411\u0435\u0437 \u043f\u043e\u0442\u043e\u043a\u0430 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044b.\n#9|DC motors\nWhich part of a PM DC motor provides the main field flux?|Permanent magnets|Series winding|Shunt winding|Capacitor|Slip rings|\u042f\u043a\u043e\u0440\u044c \u2014 \u044d\u043b\u0435\u043a\u0442\u0440\u043e\u043c\u0430\u0433\u043d\u0438\u0442.\nHow is the rotation of a PM DC motor reversed?|By reversing armature voltage polarity|By changing the frequency|By swapping two of three phases|By adding a capacitor|By increasing the voltage|\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0437\u0430\u0434\u0430\u0451\u0442 \u0442\u043e\u043a \u044f\u043a\u043e\u0440\u044f.\nWhich DC motor gives the highest starting torque but poor speed stability?|Series motor|Shunt motor|Differential shunt motor|Synchronous motor|Stepper motor|\u041e\u0431\u043c\u043e\u0442\u043a\u0430 \u0432\u043e\u0437\u0431\u0443\u0436\u0434\u0435\u043d\u0438\u044f \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0441 \u044f\u043a\u043e\u0440\u0435\u043c.\nHow is the field of a shunt motor connected?|In parallel with the armature|In series with the armature|To a separate AC source|Through slip rings to resistors|It has no field|\u041f\u043e\u043b\u0435 \u043f\u043e\u0441\u0442\u043e\u044f\u043d\u043d\u043e, \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0441\u0442\u0430\u0431\u0438\u043b\u044c\u043d\u0430.\nWhat combines series and shunt windings?|Compound motor|Universal motor|Shaded-pole motor|Squirrel-cage motor|Brushless motor|\u041f\u043e\u0441\u0442\u043e\u044f\u043d\u0441\u0442\u0432\u043e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u043f\u043b\u044e\u0441 \u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u043f\u0443\u0441\u043a\u043e\u0432\u043e\u0439 \u043c\u043e\u043c\u0435\u043d\u0442.\nThe armature of a 250 V DC motor draws 15 A, resistance 2 \u03a9. What is the counter EMF?|220 V|250 V|30 V|280 V|235 V|250 \u2212 15\u00b72 = 220 \u0412.\nWhy is the starting current of a DC motor high?|There is no counter EMF at standstill|Armature resistance is infinite|The field is disconnected|Frequency is zero in AC terms|Brushes are lifted|\u0422\u043e\u043a \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d \u0442\u043e\u043b\u044c\u043a\u043e \u043c\u0430\u043b\u044b\u043c \u0441\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u0435\u043d\u0438\u0435\u043c.\nWhat minimizes armature reaction in large DC motors?|Interpoles|Slip rings|Amortisseur windings|Code wheels|Centrifugal switches|\u0412\u043a\u043b\u044e\u0447\u0430\u044e\u0442\u0441\u044f \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0441 \u044f\u043a\u043e\u0440\u0435\u043c.\nNo-load speed is 1775 rpm, full-load speed 1725 rpm. Speed regulation is about?|2.9 %|50 %|1.0 %|5.8 %|0.3 %|(1775\u22121725)/1725 \u2248 2,9 %.\nHow is a DC motor run above base speed?|By reducing the field current|By reducing armature voltage|By adding armature resistance|By lowering supply frequency|By increasing the load|\u041d\u0438\u0436\u0435 \u0431\u0430\u0437\u043e\u0432\u043e\u0439 \u2014 \u0443\u043c\u0435\u043d\u044c\u0448\u0430\u044e\u0442 \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0435 \u044f\u043a\u043e\u0440\u044f.\n#10|AC motors\nWhat is the key principle of all AC motors?|A rotating magnetic field in the stator|A commutator on the stator|DC current in both windings|A centrifugal switch|Slip rings on the frame|\u041e\u0442\u043b\u0438\u0447\u0438\u0435 \u043e\u0442 DC-\u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044f.\nSynchronous speed of a 4-pole motor on 60 Hz is?|1800 rpm|1500 rpm|3600 rpm|1200 rpm|900 rpm|S = 120\u00b7f/P.\nWhat is slip?|Difference between synchronous and rotor speed|Difference between supply and induced voltage|Difference between starting and rated torque|Loss of contact at the brushes|Difference between input and output power|\u0411\u0435\u0437 \u0441\u043a\u043e\u043b\u044c\u0436\u0435\u043d\u0438\u044f \u0432 \u0440\u043e\u0442\u043e\u0440\u0435 \u043d\u0435 \u043d\u0430\u0432\u043e\u0434\u0438\u0442\u0441\u044f \u0442\u043e\u043a.\nWhat is a wound-rotor motor also called?|Slip-ring motor|Universal motor|Squirrel-cage motor|Shaded-pole motor|Stepper motor|\u0420\u043e\u0442\u043e\u0440 \u0432\u044b\u0432\u0435\u0434\u0435\u043d \u043d\u0430 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u043d\u044b\u0435 \u043a\u043e\u043b\u044c\u0446\u0430.\nHow fast is the low speed of a consequent-pole motor?|Half of the high speed|One third of the high speed|Equal to the high speed|Twice the high speed|Zero|\u041e\u0434\u043d\u0430 \u043e\u0431\u043c\u043e\u0442\u043a\u0430, \u0434\u0432\u0435 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 2:1.\nWhat is true about a three-phase synchronous motor?|It runs with zero slip and is not self-starting|It needs slip to make torque|It starts by itself with DC on the rotor|It cannot affect power factor|It has no stator winding|\u041f\u0443\u0441\u043a\u0430\u0435\u0442\u0441\u044f \u0447\u0435\u0440\u0435\u0437 \u0434\u0435\u043c\u043f\u0444\u0435\u0440\u043d\u0443\u044e \u043e\u0431\u043c\u043e\u0442\u043a\u0443.\nAt what speed does the split-phase start switch open?|About 75 % of full-load speed|At 10 % of speed|Only at standstill|At 150 % of speed|It never opens|\u041e\u0442\u043a\u043b\u044e\u0447\u0430\u0435\u0442 \u043f\u0443\u0441\u043a\u043e\u0432\u0443\u044e \u043e\u0431\u043c\u043e\u0442\u043a\u0443.\nWhich single-phase motor uses a copper loop around part of each pole?|Shaded-pole motor|Capacitor-start motor|Universal motor|Split-phase motor|Capacitor-run motor|\u041e\u0447\u0435\u043d\u044c \u043c\u0430\u043b\u044b\u0439 \u043f\u0443\u0441\u043a\u043e\u0432\u043e\u0439 \u043c\u043e\u043c\u0435\u043d\u0442.\nWhich motor can run on AC or DC and reaches very high speed?|Universal motor|Synchronous motor|Induction motor|Wound-rotor motor|Shaded-pole motor|\u0411\u043b\u0435\u043d\u0434\u0435\u0440\u044b, \u043f\u044b\u043b\u0435\u0441\u043e\u0441\u044b, \u0434\u0440\u0435\u043b\u0438.\nWhich capacitor type is typically used for starting?|Electrolytic|Oil-filled|Ceramic trimmer|Air variable|Supercapacitor bank|\u0420\u0430\u0431\u043e\u0447\u0438\u0439 \u043a\u043e\u043d\u0434\u0435\u043d\u0441\u0430\u0442\u043e\u0440 \u2014 \u043c\u0430\u0441\u043b\u044f\u043d\u044b\u0439.\n#11|Motor selection\nHow many watts is 1 hp?|746 W|1000 W|550 W|1341 W|736 kW|\u0418\u0437 \u043b\u0435\u043a\u0446\u0438\u0438.\nWhich current is printed on the nameplate and used to size overload elements?|Full-load current|Locked-rotor current|Magnetizing current|Leakage current|Service-factor current only|FLA.\nWhich NEMA design is the most common?|B|A|C|D|E|\u0412\u044b\u0441\u043e\u043a\u0438\u0439 \u043f\u0443\u0441\u043a\u043e\u0432\u043e\u0439 \u043c\u043e\u043c\u0435\u043d\u0442 \u043f\u0440\u0438 \u0443\u043c\u0435\u0440\u0435\u043d\u043d\u043e\u043c \u043f\u0443\u0441\u043a\u043e\u0432\u043e\u043c \u0442\u043e\u043a\u0435.\nWhich losses are also called copper losses?|I\u00b2R losses in stator and rotor windings|Hysteresis losses|Eddy current losses|Bearing friction|Fan windage|\u041d\u0430\u0433\u0440\u0435\u0432 \u043e\u0431\u043c\u043e\u0442\u043e\u043a \u0442\u043e\u043a\u043e\u043c.\nWhich load is a variable-torque load?|Centrifugal pump|Lathe|Punch press|Conveyor with constant load|Drilling machine|\u041c\u043e\u043c\u0435\u043d\u0442 \u0440\u0430\u0441\u0442\u0451\u0442 \u0441\u043e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c\u044e.\nWhich machine is an example of a constant-horsepower load?|Lathe|Centrifugal fan|Blower|Pump|Flywheel press|\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u043c\u043e\u043c\u0435\u043d\u0442 \u043d\u0430 \u043d\u0438\u0437\u043a\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u0438 \u043d\u0430\u043e\u0431\u043e\u0440\u043e\u0442.\nWhat is the standard ambient temperature rating for most motors?|40 \u00b0C|25 \u00b0C|60 \u00b0C|80 \u00b0C|0 \u00b0C|104 \u00b0F.\nWhat is breakdown torque?|Maximum torque without stalling|Torque at zero speed|Minimum torque during acceleration|Torque at rated load|Torque needed to break the shaft|\u041e\u0431\u044b\u0447\u043d\u043e 200\u2013300 % \u043e\u0442 \u043d\u043e\u043c\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0433\u043e.\nWhich enclosure is cooled by an external integral fan?|TEFC|ODP|TENV|Open frame without fan|Sleeve type|Totally enclosed, fan-cooled.\nA motor runs at 1725 rpm with a 2-inch pulley. The load needs 1150 rpm. Load pulley size?|3 inches|1.33 inches|2 inches|4 inches|6 inches|1725\u00b72/1150 = 3.\n#12|Motor protection, starting and braking\nWhich device protects a motor against overload but NOT against short circuit?|Overload relay|Fuse|Circuit breaker|Instantaneous trip breaker|RCBO|\u0417\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u041a\u0417 \u2014 \u0437\u0430\u0434\u0430\u0447\u0430 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0430 \u0438\u043b\u0438 \u043f\u0440\u0435\u0434\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0435\u043b\u0435\u0439.\nIn an inverse-time breaker, how does trip time change with higher overcurrent?|It becomes shorter|It becomes longer|It stays constant|The breaker never trips|It depends only on voltage|\u0411\u043e\u043b\u044c\u0448\u0435 \u0442\u043e\u043a \u2014 \u0431\u044b\u0441\u0442\u0440\u0435\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435.\nBranch circuit conductors for a single motor must have at least what ampacity?|125 % of full-load current|100 % of locked-rotor current|50 % of full-load current|600 % of full-load current|80 % of full-load current|NEC 430.22.\nWhat is a full-voltage (across-the-line) starter?|It applies full line voltage to the motor|It ramps voltage slowly|It starts in wye then delta|It feeds DC to the stator|It varies frequency|\u041f\u0440\u044f\u043c\u043e\u0439 \u043f\u0443\u0441\u043a.\nIn which connection does a wye-delta starter start the motor?|Wye|Delta|Series|Parallel|Open|\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0437\u0433\u043e\u043d\u0430 \u043f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0435\u0442\u0441\u044f \u0432 \u0442\u0440\u0435\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a.\nHow does a soft starter limit starting current?|By gradually increasing the applied voltage|By changing the number of poles|By adding a flywheel|By inserting a fuse|By reversing two phases|\u041e\u0431\u044b\u0447\u043d\u043e \u0437\u0430 2\u201330 \u0441\u0435\u043a\u0443\u043d\u0434.\nHow is a three-phase induction motor reversed?|By interchanging any two supply leads|By reversing all three leads cyclically|By lowering the voltage|By disconnecting one phase|By adding a resistor to the neutral|\u041e\u0431\u044b\u0447\u043d\u043e \u043c\u0435\u043d\u044f\u044e\u0442 \u0444\u0430\u0437\u044b A \u0438 C.\nWhy are NC contacts of forward and reverse coils cross-connected?|So both coils cannot be energized at once|To increase torque|To save energy|To allow instant reversing at full speed|To bypass the overloads|\u042d\u043b\u0435\u043a\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043a\u0430.\nWhat is dynamic braking?|The motor acts as a generator and energy is dissipated in a resistor|A mechanical shoe clamps the shaft only|The supply frequency is doubled|The field is removed and the motor coasts|The motor is reversed by hand|\u041a\u0438\u043d\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u044d\u043d\u0435\u0440\u0433\u0438\u044f \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 \u0442\u0435\u043f\u043b\u043e.\nWhere should a manual-reset thermal protector be used?|Where unexpected restarting would be hazardous|Where nobody can reach the motor|Only on clocks|Where automatic restart is required|Only on DC motors|\u041f\u0438\u043b\u044b, \u043a\u043e\u043d\u0432\u0435\u0439\u0435\u0440\u044b, \u043a\u043e\u043c\u043f\u0440\u0435\u0441\u0441\u043e\u0440\u044b.\n#13|Motor drives and power electronics\nWhat determines the speed of an induction motor fed by a drive?|The frequency of the applied power|The color of the cables|The enclosure type|The fuse rating|The ambient temperature only|\u041f\u043b\u044e\u0441 \u0447\u0438\u0441\u043b\u043e \u043f\u043e\u043b\u044e\u0441\u043e\u0432.\nWhat are the three main sections of a VFD?|Converter, DC link, inverter|Contactor, fuse, lamp|Rotor, stator, brushes|Sensor, valve, tank|Transformer, relay, timer|\u0412\u044b\u043f\u0440\u044f\u043c\u0438\u0442\u0435\u043b\u044c, \u0437\u0432\u0435\u043d\u043e \u043f\u043e\u0441\u0442\u043e\u044f\u043d\u043d\u043e\u0433\u043e \u0442\u043e\u043a\u0430, \u0438\u043d\u0432\u0435\u0440\u0442\u043e\u0440.\nWhich ratio does a VFD keep constant?|Volts per hertz|Amps per volt|Watts per turn|Poles per phase|Ohms per hertz|460 \u0412 / 60 \u0413\u0446 \u2248 7,67.\nWhich method is most common for adjusting motor voltage in drives?|Pulse width modulation|Tap changing by hand|Series resistors|Brush shifting|Capacitor switching|\u0428\u0418\u041c.\nWhat is rectification?|Changing AC to DC|Changing DC to AC|Raising AC voltage|Changing motor direction|Filtering air|\u0414\u0438\u043e\u0434\u044b \u043f\u0440\u043e\u043f\u0443\u0441\u043a\u0430\u044e\u0442 \u0442\u043e\u043a \u0432 \u043e\u0434\u043d\u0443 \u0441\u0442\u043e\u0440\u043e\u043d\u0443.\nHow many diodes does a single-phase bridge rectifier use?|Four|One|Two|Six|Eight|\u0422\u0440\u0451\u0445\u0444\u0430\u0437\u043d\u044b\u0439 \u043c\u043e\u0441\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0448\u0435\u0441\u0442\u044c.\nWhat does a Zener diode do when reverse voltage exceeds its rating?|Conducts and holds a nearly constant voltage|Burns out immediately by design|Emits light|Amplifies base current|Turns AC into three phases|\u0421\u0442\u0430\u0431\u0438\u043b\u0438\u0437\u0430\u0446\u0438\u044f \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u044f.\nWhat is the BJT basically?|A current amplifier|A voltage-generating sensor|A mechanical switch|A passive filter|A step-down transformer|\u041c\u0430\u043b\u044b\u0439 \u0442\u043e\u043a \u0431\u0430\u0437\u044b \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u0442 \u0431\u043e\u043b\u044c\u0448\u0438\u043c \u0442\u043e\u043a\u043e\u043c \u043a\u043e\u043b\u043b\u0435\u043a\u0442\u043e\u0440\u0430.\nWhich device has a gate like a MOSFET and collector/emitter like a BJT?|IGBT|SCR|Triac|Zener diode|LED|\u041f\u0440\u0438\u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f \u0432 \u0438\u043d\u0432\u0435\u0440\u0442\u043e\u0440\u0430\u0445 \u0447\u0430\u0441\u0442\u043e\u0442\u043d\u0438\u043a\u043e\u0432.\nWhy is a diode connected in parallel with an inductive load?|To suppress the voltage spike at turn-off|To increase coil current|To rectify the mains|To measure temperature|To raise the switching voltage|\u0417\u0430\u0449\u0438\u0449\u0430\u0435\u0442 \u0442\u0440\u0430\u043d\u0437\u0438\u0441\u0442\u043e\u0440\u044b \u0438 \u043c\u0438\u043a\u0440\u043e\u0441\u0445\u0435\u043c\u044b.\n";
+const LECTURES = [], BANK = [];
+for (const line of RAW.split('\n')) {
+  if (!line.trim()) continue;
+  if (line[0] === '#') { const [n, t] = line.slice(1).split('|'); LECTURES.push({n:+n, t}); continue; }
+  const p = line.split('|');
+  BANK.push({id:BANK.length, lec:LECTURES.at(-1).n, q:p[0], opts:p.slice(1,6), why:p[6]});
+}
+const app = document.getElementById('app');
+const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.random()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const data = Object.assign({seen:{}, wrong:{}, fav:{}, history:[]}, read('acd-stats', {}));
+const prefs = Object.assign({theme:'dark', sound:false, mix:true, instant:true, lim:'0', time:'0', off:[]}, read('acd-prefs', {}));
+let run = read('acd-run', null);   // {items:[{id,order,pick,gone,locked}], pos, done, instant, left, streak, spent}
+let view = 'home', tick = null;
+const keep = () => write('acd-stats', data), save = () => write('acd-run', run), keepPrefs = () => write('acd-prefs', prefs);
+document.documentElement.dataset.theme = prefs.theme;
+
+let audio;
+function beep(good) {
+  if (!prefs.sound) return;
+  try {
+    audio ||= new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.setValueAtTime(good ? 620 : 220, t); if (good) o.frequency.setValueAtTime(930, t+.09);
+    g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t+.25);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t+.26);
+  } catch (e) {}
+}
+function paint(name, html, animate = true) {
+  view = name; app.className = ''; app.innerHTML = html;
+  if (animate) { void app.offsetWidth; app.className = 'enter'; scrollTo(0,0); }
+}
+const toggles = () => `<button id="theme" title="Светлая или тёмная тема">${prefs.theme==='dark'?'☀️':'🌙'}</button><button id="sound" title="Звук">${prefs.sound?'🔊':'🔈'}</button>`;
+function sure(btn, text, run_) {
+  if (btn.dataset.armed) return run_();
+  const old = btn.textContent; btn.dataset.armed = 1; btn.textContent = text; btn.classList.add('on');
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = old; btn.classList.remove('on'); }, 3000);
+}
+function bindToggles() {
+  $('#theme').onclick = e => { prefs.theme = prefs.theme==='dark'?'light':'dark'; document.documentElement.dataset.theme = prefs.theme; e.target.textContent = prefs.theme==='dark'?'☀️':'🌙'; keepPrefs(); };
+  $('#sound').onclick = e => { prefs.sound = !prefs.sound; e.target.textContent = prefs.sound?'🔊':'🔈'; keepPrefs(); beep(true); };
+}
+
+/* ---------- menu ---------- */
+function home() {
+  clearInterval(tick);
+  const seen = Object.keys(data.seen).length, known = Object.values(data.seen).filter(Boolean).length;
+  const wrong = Object.keys(data.wrong).length, fav = Object.keys(data.fav).length;
+  const opt = (v, cur, label) => `<option value="${v}" ${v===cur?'selected':''}>${label}</option>`;
+  paint('home', `<div class="row"><h1>Сессия ACD</h1><span class="spacer"></span>${toggles()}</div>
+  <div class="grid">
+    <div class="card stat"><b>${known} / ${BANK.length}</b><span class="dim">освоено</span><div class="bar"><i style="width:${known/BANK.length*100}%"></i></div></div>
+    <div class="card stat"><b>${seen ? Math.round(known/seen*100) : 0}%</b><span class="dim">последние ответы верны</span></div>
+    <div class="card stat"><b>${data.history.length}</b><span class="dim">пройдено тестов</span></div>
+  </div>
+  <div class="row">
+    ${run && !run.done ? `<button class="main" id="cont">▶ Продолжить (${run.pos+1} / ${run.items.length})</button>` : ''}
+    <button id="wrong" ${wrong?'':'disabled'}>🔁 Мои ошибки (${wrong})</button>
+    <button id="fav" ${fav?'':'disabled'}>⭐ Избранное (${fav})</button>
+    <button id="cards">🃏 Карточки</button><button id="browse">🔍 Все вопросы</button><button id="hist">📈 История</button>
+  </div>
+  <h2>Лекции</h2>
+  <div class="row"><button id="all">Выбрать все</button><button id="none">Снять все</button></div>
+  <div class="grid">${LECTURES.map(l => { const qs = BANK.filter(q => q.lec===l.n), k = qs.filter(q => data.seen[q.id]).length;
+    return `<label class="card lec"><input type="checkbox" value="${l.n}" ${prefs.off.includes(l.n)?'':'checked'}><div><b>Лекция ${l.n}</b><br><span class="dim">${esc(l.t)}</span><div class="bar"><i style="width:${k/qs.length*100}%"></i></div></div></label>`; }).join('')}</div>
+  <h2>Настройки теста</h2>
+  <div class="row">
+    <select id="lim" aria-label="Количество вопросов">${opt('0',prefs.lim,'Все вопросы')}${opt('10',prefs.lim,'10 вопросов')}${opt('25',prefs.lim,'25 вопросов (как на экзамене)')}${opt('50',prefs.lim,'50 вопросов')}</select>
+    <select id="time" aria-label="Таймер">${opt('0',prefs.time,'Без таймера')}${opt('10',prefs.time,'10 минут')}${opt('25',prefs.time,'25 минут')}${opt('45',prefs.time,'45 минут')}</select>
+    <label><input type="checkbox" id="mix" ${prefs.mix?'checked':''}> перемешать</label>
+    <label><input type="checkbox" id="inst" ${prefs.instant?'checked':''}> ответ сразу</label>
+  </div>
+  <div class="row"><button class="main" id="go">Начать тест →</button><button id="exam">🎓 Режим экзамена: 25 вопросов, 25 минут</button></div>
+  <div class="row"><button id="reset">Сбросить статистику</button></div>`);
+  bindToggles();
+  const boxes = $$('.lec input');
+  const chosen = () => { const s = new Set(boxes.filter(b => b.checked).map(b => +b.value)); return BANK.filter(q => s.has(q.lec)).map(q => q.id); };
+  const sync = () => { prefs.off = boxes.filter(b => !b.checked).map(b => +b.value); keepPrefs(); $('#go').disabled = $('#exam').disabled = $('#cards').disabled = !chosen().length; };
+  boxes.forEach(b => b.onchange = sync); sync();
+  $('#all').onclick = () => { boxes.forEach(b => b.checked = true); sync(); };
+  $('#none').onclick = () => { boxes.forEach(b => b.checked = false); sync(); };
+  for (const [id, key] of [['lim','lim'],['time','time']]) $('#'+id).onchange = e => { prefs[key] = e.target.value; keepPrefs(); };
+  $('#mix').onchange = e => { prefs.mix = e.target.checked; keepPrefs(); };
+  $('#inst').onchange = e => { prefs.instant = e.target.checked; keepPrefs(); };
+  if ($('#cont')) $('#cont').onclick = resume;
+  $('#go').onclick = () => {
+    let ids = chosen();
+    if (+prefs.lim) ids = shuffle(ids).slice(0, +prefs.lim); else if (prefs.mix) ids = shuffle(ids);
+    start(ids, prefs.instant, +prefs.time);
+  };
+  $('#exam').onclick = () => start(shuffle(chosen()).slice(0,25), false, 25);
+  $('#wrong').onclick = () => start(shuffle(Object.keys(data.wrong).map(Number)), true, 0);
+  $('#fav').onclick = () => start(shuffle(Object.keys(data.fav).map(Number)), true, 0);
+  $('#cards').onclick = () => cards(shuffle(chosen()), 0);
+  $('#browse').onclick = browse;
+  $('#hist').onclick = history_;
+  $('#reset').onclick = e => sure(e.target, 'Нажмите ещё раз, чтобы удалить всё', () => { data.seen={}; data.wrong={}; data.fav={}; data.history=[]; keep(); home(); });
+}
+
+/* ---------- test ---------- */
+function start(ids, instant, minutes) {
+  if (!ids.length) return;
+  run = {items: ids.map(id => ({id, order: shuffle([0,1,2,3,4]), pick:null, gone:[], locked:false})), pos:0, done:false, instant, left: minutes*60, timed: minutes>0, streak:0, spent:0};
+  save(); resume();
+}
+function resume() {
+  clearInterval(tick);
+  tick = setInterval(() => {
+    if (view !== 'quiz') return;
+    run.spent++;
+    if (run.timed) { run.left--; const t = $('.timer'); t.textContent = '⏱ ' + clock(run.left); t.classList.toggle('low', run.left <= 60); if (run.left <= 0) return finish(); }
+    save();
+  }, 1000);
+  quiz();
+}
+const clock = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+const state = (x) => x.pick === null ? '' : (run.instant ? (x.pick === 0 ? 'ok' : 'no') : 'done');
+
+function quiz(animate = true) {
+  const it = run.items[run.pos], q = BANK[it.id], n = run.items.length;
+  const shown = run.instant && it.locked;
+  const answered = run.items.filter(x => x.pick !== null).length;
+  paint('quiz', `<div class="row"><button id="home">← Меню</button><span class="spacer"></span>
+    <span class="timer ${run.timed&&run.left<=60?'low':''}">${run.timed ? '⏱ '+clock(run.left) : ''}</span>
+    ${run.streak>1 ? `<span title="Верных подряд">🔥 ${run.streak}</span>` : ''}${toggles()}<button id="end">Завершить</button></div>
+  <div><span class="dim">${run.pos+1} из ${n} · отвечено ${answered}</span><div class="bar"><i style="width:${answered/n*100}%"></i></div></div>
+  <div class="q"><small>Лекция ${q.lec}</small>${esc(q.q)}</div>
+  <div>${it.order.map((o,i) => {
+    let c = it.gone.includes(o) ? 'gone' : '';
+    if (shown) c = o===0 ? 'ok' : (it.pick===o ? 'no' : c); else if (it.pick===o) c = 'sel';
+    return `<button class="opt ${c}" data-o="${o}" ${shown||it.gone.includes(o)?'disabled':''}><b>${'ABCDE'[i]}</b><span>${esc(q.opts[o])}</span></button>`;
+  }).join('')}</div>
+  ${shown ? `<div class="card why fade">${it.pick===0?'✅ Верно.':'❌ Неверно.'} ${esc(q.why)}</div>` : ''}
+  <div class="row"><button id="fav" class="${data.fav[q.id]?'on':''}">${data.fav[q.id]?'★ В избранном':'☆ В избранное'}</button>
+    <button id="half" ${shown||it.gone.length?'disabled':''} title="Убрать два неверных варианта">½ Подсказка</button></div>
+  <div class="row"><button id="prev" ${run.pos?'':'disabled'}>← Назад</button><span class="spacer"></span><button class="main" id="next">${run.pos===n-1?'К результату':'Дальше →'}</button></div>
+  <details><summary class="dim">Карта вопросов</summary><div class="dots">${run.items.map((x,i) => `<button data-i="${i}" class="${state(x)} ${i===run.pos?'cur':''} ${data.fav[x.id]?'flag':''}">${i+1}</button>`).join('')}</div></details>
+  <p class="dim">Клавиши: 1–5 — ответ, Enter — дальше, ← → — листать, F — избранное, H — подсказка</p>`, animate);
+  bindToggles();
+  $$('.opt').forEach(b => b.onclick = () => answer(+b.dataset.o));
+  $$('.dots button').forEach(b => b.onclick = () => { run.pos = +b.dataset.i; save(); quiz(); });
+  $('#home').onclick = home;
+  $('#end').onclick = e => { const free = run.items.filter(x => x.pick===null).length; if (!free) return finish(); sure(e.target, `Без ответа: ${free}. Ещё раз?`, finish); };
+  $('#prev').onclick = () => move(-1);
+  $('#next').onclick = () => move(1);
+  $('#fav').onclick = () => { data.fav[q.id] ? delete data.fav[q.id] : data.fav[q.id] = 1; keep(); quiz(false); };
+  $('#half').onclick = half;
+}
+function half() {
+  const it = run.items[run.pos];
+  if (it.gone.length || (run.instant && it.locked)) return;
+  it.gone = shuffle([1,2,3,4]).slice(0,2);
+  if (it.gone.includes(it.pick)) it.pick = null;
+  save(); quiz(false);
+}
+function record(x) {
+  const good = x.pick === 0;
+  data.seen[x.id] = good;
+  good ? delete data.wrong[x.id] : data.wrong[x.id] = 1;
+}
+function answer(o) {
+  const it = run.items[run.pos];
+  if (it.gone.includes(o) || (run.instant && it.locked)) return;
+  it.pick = o;
+  if (run.instant) { it.locked = true; record(it); keep(); run.streak = o===0 ? run.streak+1 : 0; beep(o===0); }
+  save(); quiz(false);
+  const el = $(`.opt[data-o="${o}"]`);
+  el.classList.add(run.instant && o!==0 ? 'shake' : 'pop');
+}
+function move(d) {
+  if (run.pos + d >= run.items.length) return finish();
+  run.pos = Math.max(0, run.pos + d); save(); quiz();
+}
+
+function finish() {
+  if (run.done) return;
+  clearInterval(tick); run.done = true; save();
+  const n = run.items.length;
+  if (!run.instant) run.items.filter(x => x.pick!==null).forEach(record);
+  const good = run.items.filter(x => x.pick===0).length, pct = Math.round(good/n*100);
+  data.history.unshift({at: Date.now(), good, n, spent: run.spent}); data.history = data.history.slice(0,50); keep();
+  result(good, n, pct);
+}
+function result(good, n, pct) {
+  const miss = run.items.filter(x => x.pick !== 0);
+  const by = {};
+  for (const x of run.items) { const l = BANK[x.id].lec; by[l] ||= [0,0]; by[l][0] += x.pick===0; by[l][1]++; }
+  paint('result', `<h1>${pct>=90?'Отлично!':pct>=70?'Хороший результат':pct>=50?'Неплохо, есть что повторить':'Нужно повторить'}</h1>
+  <div class="ring" style="--p:0"><div><span id="pct">0%</span><small>${good} из ${n} · ${clock(run.spent)}</small></div></div>
+  <div class="row">${miss.length?`<button class="main" id="again">🔁 Повторить ошибки (${miss.length})</button>`:''}<button id="same">Пройти заново</button><button id="home">В меню</button></div>
+  <h2>По лекциям</h2>
+  <div class="card">${Object.entries(by).map(([l,[g,t]]) => `<div class="item">Лекция ${l}: ${g} / ${t}<div class="bar"><i style="width:${g/t*100}%"></i></div></div>`).join('')}</div>
+  <h2>${miss.length?'Разбор ошибок':'Ошибок нет'}</h2>
+  ${miss.map(x => { const q = BANK[x.id]; return `<div class="card item"><b>${esc(q.q)}</b><div style="color:var(--ok)">Правильно: ${esc(q.opts[0])}</div>
+    <div style="color:var(--no)">Ваш ответ: ${x.pick===null?'пропущен':esc(q.opts[x.pick])}</div><div class="dim">Лекция ${q.lec}. ${esc(q.why)}</div></div>`; }).join('')}`);
+  const ring = $('.ring'), label = $('#pct'), t0 = performance.now();
+  const step = t => { const k = Math.min(1,(t-t0)/1100), v = Math.round(pct*(1-(1-k)**3)); ring.style.setProperty('--p', v); label.textContent = v+'%'; if (k<1 && ring.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  if (pct >= 80) confetti();
+  $('#home').onclick = home;
+  $('#same').onclick = () => start(shuffle(run.items.map(x => x.id)), run.instant, 0);
+  if ($('#again')) $('#again').onclick = () => start(shuffle(miss.map(x => x.id)), true, 0);
+}
+function confetti() {
+  for (let i=0;i<70;i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    c.style.cssText = `left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 85% 62%);animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;
+    c.onanimationend = () => c.remove(); document.body.append(c);
+  }
+}
+
+/* ---------- cards, search, history ---------- */
+function cards(ids, pos, open = false, animate = true) {
+  const q = BANK[ids[pos]];
+  paint('cards', `<div class="row"><button id="home">← Меню</button><span class="spacer"></span><span class="dim">${pos+1} / ${ids.length}</span></div>
+  <div class="q" style="min-height:220px"><small>Карточка · лекция ${q.lec}</small>${esc(q.q)}${open?`<p class="fade" style="color:var(--ok)">${esc(q.opts[0])}</p><p class="fade dim" style="font-size:15px;font-weight:400">${esc(q.why)}</p>`:''}</div>
+  <div class="row"><button id="prev" ${pos?'':'disabled'}>← Назад</button><button class="main" id="flip">${open?'Скрыть ответ':'Показать ответ'}</button><span class="spacer"></span><button id="next" ${pos<ids.length-1?'':'disabled'}>Дальше →</button></div>
+  <p class="dim">Пробел — показать ответ, ← → — листать</p>`, animate);
+  $('#home').onclick = home;
+  $('#prev').onclick = () => cards(ids, pos-1);
+  $('#next').onclick = () => cards(ids, pos+1);
+  $('#flip').onclick = () => cards(ids, pos, !open, false);
+}
+function browse() {
+  paint('browse', `<div class="row"><button id="home">← Меню</button></div><h1>Все вопросы</h1>
+  <div class="row"><input type="search" id="find" placeholder="Поиск: valve, motor, RCCB…" style="flex:1"></div><div id="list"></div>`);
+  $('#home').onclick = home;
+  const show = () => {
+    const s = $('#find').value.trim().toLowerCase();
+    const hit = BANK.filter(q => (q.q+' '+q.opts[0]+' '+q.why).toLowerCase().includes(s));
+    $('#list').innerHTML = `<p class="dim">Найдено: ${hit.length}</p>` + hit.map(q => `<details class="card item"><summary>${esc(q.q)} <span class="dim">· л. ${q.lec}</span></summary><p style="color:var(--ok)">${esc(q.opts[0])}</p><p class="dim">${esc(q.why)}</p></details>`).join('');
+  };
+  $('#find').oninput = show; show();
+}
+function history_() {
+  paint('history', `<div class="row"><button id="home">← Меню</button></div><h1>История</h1>
+  ${data.history.length ? data.history.map(h => { const p = Math.round(h.good/h.n*100); return `<div class="card item">${new Date(h.at).toLocaleString('ru-RU')} — <b>${p}%</b> (${h.good} из ${h.n}), время ${clock(h.spent)}<div class="bar"><i style="width:${p}%"></i></div></div>`; }).join('') : '<p class="dim">Здесь появятся результаты пройденных тестов.</p>'}`);
+  $('#home').onclick = home;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|SUMMARY)$/.test(e.target.tagName)) return;
+  const press = id => { e.preventDefault(); $(id)?.click(); };
+  if (view === 'cards') { if (e.key===' ') press('#flip'); else if (e.key==='ArrowLeft') press('#prev'); else if (e.key==='ArrowRight') press('#next'); return; }
+  if (view !== 'quiz') return;
+  if (e.key >= '1' && e.key <= '5') answer(run.items[run.pos].order[+e.key-1]);
+  else if (e.key==='Enter' || e.key==='ArrowRight') { e.preventDefault(); move(1); }
+  else if (e.key==='ArrowLeft') move(-1);
+  else if (e.code==='KeyF') press('#fav');
+  else if (e.code==='KeyH') half();
+});
+home();
+</script>
+</body>
+</html>
